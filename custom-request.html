@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استثمر في شمال الباطنة | الطلب الخاص ومتابعة الطلبات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="custom">
+
+  <!-- ==================== Header ==================== -->
+  <header class="oig-header">
+    <div class="container oig-nav">
+      <a href="index.html" class="oig-brand">
+        <img src="assets/logo-north-batinah.png" alt="محافظة شمال الباطنة | Al Batinah North Governorate" class="oig-gov-logo" />
+        <span class="oig-brand-divider" aria-hidden="true"></span>
+        <div class="oig-brand-text">
+          <span class="oig-brand-title" data-i18n="brandAr">استثمر في شمال الباطنة</span>
+          <span class="oig-brand-sub" data-i18n="brandEn">Invest in North Al Batinah</span>
+        </div>
+      </a>
+
+      <nav class="oig-nav-links" id="oig-nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="oig-nav-link" data-i18n="navHome">المزايا والجاهزية</a>
+        <a href="indicators.html" class="oig-nav-link" data-i18n="navIndicators">مؤشرات للاستثمار</a>
+        <a href="destinations.html" class="oig-nav-link" data-i18n="navZones">الوجهات والقطاعات</a>
+        <a href="omani-investors.html" class="oig-nav-link" data-i18n="navOmani">المستثمر العُماني</a>
+        <a href="custom-request.html" class="oig-nav-link active" data-i18n="navCustom">طلب خاص والمتابعة</a>
+      </nav>
+
+      <div class="oig-nav-actions">
+        <a href="#tracker" class="nav-tracker-badge">
+          <span class="hide-sm" data-i18n="trackerBadge">طلباتي</span>
+          <span class="nav-count-dot js-app-count">2</span>
+        </a>
+        <button type="button" class="lang-toggle" id="lang-toggle-btn">
+          <span>🌐</span>
+          <span data-i18n="langBtn">English</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== Hero ==================== -->
+  <section class="hero hero--custom">
+    <div class="hero-pattern"></div>
+    <div class="container hero-inner" style="grid-template-columns: 1fr;">
+      <div style="max-width: 780px;">
+        <div class="hero-eyebrow" data-i18n="cEyebrow">خدمة التفصيل الاستثماري • Tailor-Made Investment</div>
+        <h1 class="hero-title" data-i18n="cTitle">تقديم <span>طلب استثمار خاص</span> ومتابعة حالة الطلبات</h1>
+        <p class="hero-desc" style="margin-bottom:0;" data-i18n="cDesc">
+          هل ترغب بإطلاق مشروع خاص بك في محافظة شمال الباطنة؟ أدخل بيانات شركتك واحتياجاتك وسيرشّح لك المستشار الذكي الوجهة الأنسب فورًا.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Main Content ==================== -->
+  <main>
+    <!-- 1. 3-Step Custom Request Wizard + Smart Matcher -->
+    <section class="section">
+      <div class="container">
+        <div id="custom-success-box" style="display:none;background:var(--success-bg);color:var(--success);border:1px solid rgba(24,121,78,0.3);padding:15px 20px;border-radius:var(--radius-md);font-weight:700;margin-bottom:20px;"></div>
+
+        <div class="wizard-layout">
+          <div class="card-panel">
+            <div class="wizard-steps">
+              <button type="button" class="wizard-step-pill active">
+                <span class="step-num">1</span>
+                <span data-i18n="wizStep1">1. بيانات الشركة</span>
+              </button>
+              <button type="button" class="wizard-step-pill">
+                <span class="step-num">2</span>
+                <span data-i18n="wizStep2">2. تفاصيل المشروع</span>
+              </button>
+              <button type="button" class="wizard-step-pill">
+                <span class="step-num">3</span>
+                <span data-i18n="wizStep3">3. المرافق والمراجعة</span>
+              </button>
+            </div>
+
+            <form id="custom-request-wizard">
+              <!-- STEP 1 -->
+              <div class="wizard-pane active">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label"><span data-i18n="fCompany">اسم الشركة / المؤسسة</span> <span class="req">*</span></label>
+                    <input type="text" name="company" class="form-control" required placeholder="مثال: شركة صحار للخدمات اللوجستية" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">تصنيف المستثمر / Investor Type</label>
+                    <select name="investorCategory" class="form-control">
+                      <option value="international">مستثمر دولي / أجنبي (International)</option>
+                      <option value="gcc">مستثمر خليجي (GCC Investor)</option>
+                      <option value="omani">مستثمر عُماني (Omani Investor)</option>
+                      <option value="jv">شراكة عُمانية - دولية (Joint Venture)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label"><span data-i18n="fCountry">دولة المقر الرئيسي</span> <span class="req">*</span></label>
+                    <input type="text" name="country" class="form-control" required placeholder="مثال: سلطنة عُمان / الإمارات العربية المتحدة / الهند" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label"><span data-i18n="fContact">اسم المسؤول / مقدم الطلب</span> <span class="req">*</span></label>
+                    <input type="text" name="contact" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label"><span data-i18n="fEmail">البريد الإلكتروني الرسمي</span> <span class="req">*</span></label>
+                    <input type="email" name="email" class="form-control" required placeholder="invest@company.com" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label"><span data-i18n="fPhone">رقم الهاتف / واتساب</span> <span class="req">*</span></label>
+                    <input type="tel" name="phone" class="form-control" required placeholder="+968 9XXX XXXX" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 2 -->
+              <div class="wizard-pane">
+                <div class="form-grid">
+                  <div class="form-group full">
+                    <label class="form-label">عنوان المشروع المقترح / Project Title <span class="req">*</span></label>
+                    <input type="text" name="projectTitle" class="form-control" required placeholder="مثال: إنشاء مصنع لتحويل الألمنيوم أو منتجع سياحي بحري في صحار" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">القطاع الاستثماري / Target Sector</label>
+                    <select name="sector" id="custom-sector-select" class="form-control">
+                      <option value="manufacturing">الصناعة التحويلية (Manufacturing)</option>
+                      <option value="logistics">اللوجستيات (Logistics)</option>
+                      <option value="agriculture">الزراعة (Agriculture)</option>
+                      <option value="tourism">السياحة (Tourism)</option>
+                      <option value="realestate">التطوير العقاري (Real Estate)</option>
+                      <option value="sports">الرياضة (Sports)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">الوجهة المفضلة بشمال الباطنة / Preferred Destination</label>
+                    <select name="zone" id="custom-zone-select" class="form-control"></select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label"><span data-i18n="fCapital">حجم الاستثمار المستهدف</span></label>
+                    <select name="budget" class="form-control">
+                      <option value="OMR 100K – 500K">100 ألف - 500 ألف ر.ع</option>
+                      <option value="OMR 500K – 2M" selected>500 ألف - 2 مليون ر.ع</option>
+                      <option value="OMR 2M – 10M">2 - 10 مليون ر.ع</option>
+                      <option value="OMR 10M+">أكثر من 10 مليون ر.ع</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">المساحة المطلوبة (م²) / Required Area</label>
+                    <input type="text" name="landArea" class="form-control" placeholder="مثال: 10,000 متر مربع" />
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label">وصف المشروع وما تحتاجه للاستثمار في شمال الباطنة</label>
+                    <textarea name="brief" class="form-control" placeholder="اكتب كافة احتياجاتك: نوع النشاط، المواد الخام المطلوبة من صحار (OQ / الألمنيوم / الحديد)، التصدير، أو طلب شريك عُماني..."></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 3 -->
+              <div class="wizard-pane">
+                <div class="form-grid">
+                  <div class="form-group full">
+                    <label class="form-label">المرافق والخدمات المطلوبة / Utilities & Support Needed</label>
+                    <div class="checkbox-row">
+                      <label class="checkbox-chip"><input type="checkbox" name="util" value="power" checked /> ⚡ كهرباء صناعية</label>
+                      <label class="checkbox-chip"><input type="checkbox" name="util" value="water" checked /> 💧 مياه صناعية</label>
+                      <label class="checkbox-chip"><input type="checkbox" name="util" value="gas" /> 🔥 غاز طبيعي</label>
+                      <label class="checkbox-chip"><input type="checkbox" name="util" value="port" /> ⚓ قرب ميناء صحار / السويق / شناص</label>
+                      <label class="checkbox-chip"><input type="checkbox" name="util" value="rail" /> 🚄 ربط بسكة حديد حفيت</label>
+                      <label class="checkbox-chip"><input type="checkbox" name="util" value="partner" /> 🤝 شريك عُماني محلي (JV)</label>
+                      <label class="checkbox-chip"><input type="checkbox" name="util" value="finance" /> 🏦 ربط ببنك التنمية / غرفة شمال الباطنة</label>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="fTimeline">الجدول الزمني المتوقع للبدء</label>
+                    <select name="timeline" class="form-control">
+                      <option value="خلال 3 أشهر">عاجل (خلال 3 أشهر)</option>
+                      <option value="3 - 6 أشهر" selected>خلال 3 - 6 أشهر</option>
+                      <option value="6 - 12 شهر">خلال 6 - 12 شهرًا</option>
+                      <option value="أكثر من سنة">مرحلة الدراسة (أكثر من سنة)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">طريقة التواصل المفضلة / Preferred Contact</label>
+                    <select name="contactPref" class="form-control">
+                      <option value="meeting">اجتماع مرئي مع مركز أعمال شمال الباطنة</option>
+                      <option value="visit">زيارة ميدانية لميناء ومدينة صحار الصناعية</option>
+                      <option value="email">تواصل عبر البريد والواتساب</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wizard-nav">
+                <button type="button" class="btn btn-outline" id="wiz-prev-btn" data-i18n="wizPrev">السابق</button>
+                <div style="display:flex;gap:10px;">
+                  <button type="button" class="btn btn-primary" id="wiz-next-btn" data-i18n="wizNext">الخطوة التالية</button>
+                  <button type="submit" class="btn btn-gold" id="wiz-submit-btn" style="display:none;" data-i18n="wizSubmit">إرسال الطلب الاستثماري الخاص</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Smart Recommender Sidebar -->
+          <aside class="recommender-box">
+            <h4 data-i18n="recTitle">المستشار الذكي لوجهات شمال الباطنة</h4>
+            <p style="font-size:0.85rem;color:rgba(255,255,255,0.78);" data-i18n="recSub">
+              يتحدث تلقائيًا بناءً على القطاع الذي تختاره في النموذج:
+            </p>
+            <div class="recommender-result" id="smart-recommender-result"></div>
+
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.14);font-size:0.83rem;color:rgba(255,255,255,0.84);display:flex;flex-direction:column;gap:8px;">
+              <div>✓ تنسيق مباشر مع ميناء صحار، مدائن، ومحافظة شمال الباطنة</div>
+              <div>✓ دعم مباشر من مركز أعمال شمال الباطنة (+968 9389 0453)</div>
+              <div>✓ سرية تامة لبيانات الشركة ودراسة الجدوى</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Live Application Tracker -->
+    <section class="section" id="tracker" style="padding-top: 8px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-i18n="trackerKicker">شفافية وسرعة متابعة</div>
+            <h2 class="section-title" data-i18n="trackerTitle">متابعة طلباتك الاستثمارية مباشرة</h2>
+            <p class="section-subtitle" data-i18n="trackerSub">
+              كل طلب تقدمه عبر أي وجهة أو عبر بوابة المستثمر العُماني أو الطلب الخاص يظهر هنا فورًا برقم مرجعي.
+            </p>
+          </div>
+          <div class="search-input-wrap" style="min-width:290px;">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="tracker-search-input" data-i18n-placeholder="trackerSearchPlaceholder" placeholder="ابحث برقم المرجع (مثال: INB-2026-4108) أو اسم الشركة..." />
+          </div>
+        </div>
+
+        <div class="tracker-list" id="tracker-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== Footer ==================== -->
+  <footer class="oig-footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <span class="footer-logo-wrap"><img src="assets/logo-north-batinah.png" alt="محافظة شمال الباطنة" /></span>
+        <div style="font-size:0.86rem;" data-i18n="footerCopy">
+          © 2026 استثمر في شمال الباطنة | Invest in North Al Batinah — بالتكامل مع رؤية عُمان 2040 • مركز أعمال شمال الباطنة: +968 9389 0453 | business.nb@omanchamber.om
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="navHome">المزايا والجاهزية</a>
+        <a href="indicators.html" data-i18n="navIndicators">مؤشرات للاستثمار</a>
+        <a href="destinations.html" data-i18n="navZones">الوجهات والقطاعات</a>
+        <a href="omani-investors.html" data-i18n="navOmani">المستثمر العُماني</a>
+        <a href="custom-request.html" data-i18n="navCustom">طلب خاص والمتابعة</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
